@@ -50,6 +50,8 @@ nav {
 }
 
 nav a {
+  position: relative;
+  z-index: 1;
   width: fit-content;
   padding: 9px 12px;
   border-radius: 999px;
@@ -58,12 +60,30 @@ nav a {
   font-weight: 500;
   letter-spacing: 0.045em;
   text-decoration: none;
-  transition: background-color 160ms ease, color 160ms ease;
+  transition: color 220ms ease;
 }
 
 nav a:hover {
-  background: #dce9e0;
   color: #17211c;
+}
+
+nav a[aria-current="page"],
+nav a.nav-active {
+  color: #ffffff !important;
+}
+
+.nav-active-indicator {
+  position: absolute;
+  z-index: 0;
+  border-radius: 999px;
+  background: #315d49;
+  pointer-events: none;
+  transition:
+    left 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    top 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: left, top, width, height;
 }
 
 nav a:focus-visible {
@@ -73,31 +93,52 @@ nav a:focus-visible {
 
 @media (max-width: 640px) {
   body {
+    grid-template-rows: auto 1fr;
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
     width: min(100% - 40px, 540px);
     min-height: 100vh;
     min-height: 100svh;
-    padding: clamp(72px, 16vh, 144px) 0 48px;
+    padding: 0 0 48px;
   }
 
   h1 {
     grid-column: 1;
+    grid-row: 2;
+    margin-top: clamp(48px, 10vh, 96px);
     margin-bottom: 32px;
     font-size: clamp(3.5rem, 18vw, 6rem);
   }
 
   nav {
     grid-column: 1;
-    grid-row: auto;
-    position: static;
+    grid-row: 1;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    align-self: start;
     flex-direction: row;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 4px;
+    width: 100%;
+    max-width: 100%;
     margin: 0;
-    padding: 12px 0 0;
-    border-top: 1px solid #bdcdc2;
+    padding: 12px 0;
+    background: #edf4ef;
+    border-bottom: 1px solid #bdcdc2;
     border-left: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  nav a {
+    flex-shrink: 0;
+    white-space: nowrap;
   }
 }
 
